@@ -1,0 +1,20 @@
+{
+  "name": "raft-cluster-sim",
+  "version": "1.0.0",
+  "description": "TypeScript cluster simulator and typed RPC schema for the raft-consensus core",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
