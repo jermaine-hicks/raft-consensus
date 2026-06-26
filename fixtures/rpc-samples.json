@@ -1,0 +1,55 @@
+[
+  {
+    "type": "RequestVote",
+    "src": "n1",
+    "dst": "n0",
+    "term": 2,
+    "candidateId": "n1",
+    "lastLogIndex": 3,
+    "lastLogTerm": 1
+  },
+  {
+    "type": "RequestVoteReply",
+    "src": "n0",
+    "dst": "n1",
+    "term": 2,
+    "voteGranted": true
+  },
+  {
+    "type": "AppendEntries",
+    "src": "n1",
+    "dst": "n0",
+    "term": 2,
+    "leaderId": "n1",
+    "prevLogIndex": 2,
+    "prevLogTerm": 1,
+    "entries": [
+      {
+        "term": 2,
+        "index": 3,
+        "command": "set x=1"
+      }
+    ],
+    "leaderCommit": 2
+  },
+  {
+    "type": "AppendEntriesReply",
+    "src": "n0",
+    "dst": "n1",
+    "term": 2,
+    "success": true,
+    "matchIndex": 3,
+    "conflictTerm": -1,
+    "conflictIndex": -1
+  },
+  {
+    "type": "AppendEntriesReply",
+    "src": "n2",
+    "dst": "n1",
+    "term": 2,
+    "success": false,
+    "matchIndex": 0,
+    "conflictTerm": 1,
+    "conflictIndex": 2
+  }
+]

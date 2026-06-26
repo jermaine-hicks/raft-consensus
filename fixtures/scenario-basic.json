@@ -1,0 +1,26 @@
+{
+  "nodes": 3,
+  "seed": 5,
+  "heartbeat": 3,
+  "steps": [
+    {
+      "action": "run",
+      "ticks": 40
+    },
+    {
+      "action": "submit",
+      "command": "set x=1"
+    },
+    {
+      "action": "submit",
+      "command": "set y=2"
+    },
+    {
+      "action": "run",
+      "ticks": 60
+    },
+    {
+      "action": "snapshot"
+    }
+  ]
+}
