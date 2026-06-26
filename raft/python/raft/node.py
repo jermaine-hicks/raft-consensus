@@ -358,10 +358,12 @@ class RaftNode:
         # Walk down from the end; the first index that satisfies the majority
         # and the current-term rule is the new commit index.
         for n in range(last, self.volatile.commit_index, -1):
-            # Only entries from the leader's term may anchor a commit; an entry
-            # from a future term can never appear in our own log, so guard
-            # against it here.
-            if self.persistent.term_at(n) > self.persistent.current_term:
+            # §5.4.2 commit restriction: a leader may only count an index as
+            # committed by replica count when the entry at that index is from
+            # its OWN current term. An entry from an earlier term can still be
+            # overwritten by a future leader (Figure 8), so it must not anchor
+            # a commit on its own.
+            if self.persistent.term_at(n) != self.persistent.current_term:
                 continue
             count = 1  # count self
             for peer in self.config.peers:
